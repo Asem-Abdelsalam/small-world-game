@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'com.asem.smallworld'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.asem.smallworld'
+        minSdk 24
+        targetSdk 35
+        versionCode runNumber
+        versionName "1.${runNumber}"
+    }
+
+    // Fixed signing key so each new build installs over the previous one (keeps your save).
+    signingConfigs {
+        release {
+            storeFile file('smallworld.keystore')
+            storePassword 'smallworld'
+            keyAlias 'smallworld'
+            keyPassword 'smallworld'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
